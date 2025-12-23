@@ -1,0 +1,6 @@
+tensorflow
+numpy
+wandb
+streamlit
+pytest
+scikit-learn

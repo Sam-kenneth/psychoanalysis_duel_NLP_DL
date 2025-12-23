@@ -1,0 +1,38 @@
+name: ML Pipeline CI & Live Host
+
+on: 
+  workflow_dispatch:
+
+jobs:
+  build-and-host:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+
+    - name: Install dependencies
+      run: |
+        pip install -r requirements.txt
+        sudo npm install -g localtunnel
+
+    - name: Run App and Expose URL
+      run: |
+        
+        streamlit run scripts/app.py --server.port 8501 &
+        
+        
+        sleep 5
+        
+
+        lt --port 8501 & 
+        
+        echo "------------------------------------------------------------"
+        echo "🚀 YOUR APP IS LIVE FOR 1 MINUTE AT THE URL ABOVE"
+        echo "Note: If it asks for an IP, use the public IP of the runner."
+        echo "------------------------------------------------------------"
+        
+        sleep 60
