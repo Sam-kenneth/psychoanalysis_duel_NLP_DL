@@ -38,8 +38,7 @@ Clone the repository:
 
 Bash
 
-git clone https://github.com/your-username/psychoanalysis-duel.git
-cd psychoanalysis-duel
+git clone (https://github.com/Sam-kenneth/psychoanalysis_duel_NLP_DL)
 Install dependencies:
 
 Bash
